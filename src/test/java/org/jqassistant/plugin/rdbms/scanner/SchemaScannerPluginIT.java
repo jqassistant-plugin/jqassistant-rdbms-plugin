@@ -60,6 +60,7 @@ class SchemaScannerPluginIT extends AbstractPluginIT {
             execute(c, "drop table if exists PERSON");
             execute(c, "create table PERSON(a decimal(10,5), b decimal(5,2), c varchar(255) default 'defaultValue')");
             execute(c, "alter table PERSON add constraint PK_PERSON primary key (A,B)");
+            execute(c, "create index IDX_PERSON_C on PERSON(c)");
             execute(c, "create table ADDRESS(PERSON_A decimal(10,5), PERSON_B decimal(5,2))");
             execute(c, "alter table ADDRESS add constraint FK_ADDRESS_PERSON foreign key (PERSON_A,PERSON_B) references PERSON(A,B)");
             execute(c, "create sequence PERSON_SEQ minvalue 100 maxvalue 10000  start with 100 increment by 10 cycle");
@@ -218,7 +219,7 @@ class SchemaScannerPluginIT extends AbstractPluginIT {
         assertThat(c.isNullable(), equalTo(true));
         assertThat(c.getDefaultValue(), equalTo("'defaultValue'"));
         assertThat(c.isPartOfPrimaryKey(), equalTo(false));
-        assertThat(c.isPartOfIndex(), equalTo(false));
+        assertThat(c.isPartOfIndex(), equalTo(true));
         assertThat(c.isPartOfForeignKey(), equalTo(false));
         assertThat(person.getColumns(), hasItem(c));
         // Verify column type VARCHAR
@@ -254,13 +255,18 @@ class SchemaScannerPluginIT extends AbstractPluginIT {
         assertThat(personPK.getName(), equalTo("PK_PERSON"));
         assertThat(personPK.isUnique(), equalTo(true));
         verifyIndexColumns(personPK.getPrimaryKeyOnColumns(), a, b);
-        // PK Index
+        // Index on column C (HSQLDB >= 2.7 names the PK index after the constraint, SchemaCrawler merges it into the primary key)
         List<IndexDescriptor> indices = person.getIndices();
         assertThat(indices, hasSize(1));
-        IndexDescriptor pkIndex = indices.get(0);
-        assertThat(pkIndex.getName(), notNullValue());
-        assertThat(pkIndex.isUnique(), equalTo(true));
-        verifyIndexColumns(pkIndex.getIndexOnColumns(), a, b);
+        IndexDescriptor indexC = indices.get(0);
+        assertThat(indexC.getName(), equalTo("IDX_PERSON_C"));
+        assertThat(indexC.isUnique(), equalTo(false));
+        List<IndexOnColumnDescriptor> indexCOnColumns = indexC.getIndexOnColumns();
+        assertThat(indexCOnColumns, hasSize(1));
+        IndexOnColumnDescriptor indexCOnColumn = indexCOnColumns.get(0);
+        assertThat(indexCOnColumn.getColumn(), equalTo(c));
+        assertThat(indexCOnColumn.getIndexOrdinalPosition(), equalTo(1));
+        assertThat(indexCOnColumn.getSortSequence(), equalTo("ascending"));
         store.commitTransaction();
     }
 
@@ -299,7 +305,7 @@ class SchemaScannerPluginIT extends AbstractPluginIT {
         assertThat(foreignKey, notNullValue());
         assertThat(foreignKey.getUpdateRule(), equalTo("noAction"));
         assertThat(foreignKey.getDeleteRule(), equalTo("noAction"));
-        assertThat(foreignKey.getDeferrability(), equalTo("unknown"));
+        assertThat(foreignKey.getDeferrability(), equalTo("keyNotDeferrable"));
         List<ForeignKeyReferenceDescriptor> references = foreignKey.getForeignKeyReferences();
         assertThat(references, hasSize(2));
         for (ForeignKeyReferenceDescriptor reference : references) {
