@@ -3,12 +3,12 @@
   <context>
     <build>
       <name>jQAssistant RDBMS Plugin</name>
-      <timestamp>2026-12-11T16:58:22.514Z</timestamp>
+      <timestamp>2026-12-11T17:19:16.91Z</timestamp>
       <properties></properties>
     </build>
   </context>
-  <group id="jqassistant-plugin:Default" date="2026-12-11T16:58:54">
-    <group id="jqassistant-plugin-maven:Default" date="2026-12-11T16:58:54">
+  <group id="jqassistant-plugin:Default" date="2026-12-11T17:19:46">
+    <group id="jqassistant-plugin-maven:Default" date="2026-12-11T17:19:46">
       <constraint id="jqassistant-plugin-maven:GroupId">
         <description>The groupId for jQAssistant plugin Maven projects must follow the pattern 'org.jqassistant.plugin.&lt;project&gt;'.</description>
         <verificationResult>
@@ -18,7 +18,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>124</duration>
+        <duration>66</duration>
       </constraint>
       <concept id="jqassistant-plugin-maven:ParentProject" abstract="false">
         <description>Labels all Maven projects which declare "org.jqassistant.plugin:parent" as parent module with "Parent".</description>
@@ -44,7 +44,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>130</duration>
+        <duration>77</duration>
       </concept>
       <constraint id="jqassistant-plugin-maven:MavenModulesMustUseParentGroupId">
         <description>All Maven projects must define the same groupId as the parent of the plugin project.</description>
@@ -55,7 +55,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>87</duration>
+        <duration>50</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status level="2">success</status>
         </required-concept>
@@ -69,7 +69,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>93</duration>
+        <duration>86</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status level="2">success</status>
         </required-concept>
@@ -83,7 +83,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>102</duration>
+        <duration>69</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status level="2">success</status>
         </required-concept>
@@ -97,14 +97,14 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>216</duration>
+        <duration>163</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status level="2">success</status>
         </required-concept>
       </constraint>
-      <duration>992</duration>
+      <duration>666</duration>
     </group>
-    <group id="jqassistant-plugin-test:Default" date="2026-12-11T16:58:55">
+    <group id="jqassistant-plugin-test:Default" date="2026-12-11T17:19:47">
       <concept id="junit3:TestClass" abstract="false">
         <description>Labels all non-abstract classes extending from junit.framework.TestCase "Test" and "Junit3".</description>
         <verificationResult>
@@ -114,7 +114,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>113</duration>
+        <duration>106</duration>
       </concept>
       <concept id="junit3:TestMethod" abstract="false">
         <description>Labels all test methods declared by a test class with "Test" and "Junit3".</description>
@@ -125,7 +125,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>66</duration>
+        <duration>55</duration>
         <required-concept id="junit3:TestClass">
           <status level="2">success</status>
         </required-concept>
@@ -140,7 +140,7 @@
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>55</duration>
+        <duration>42</duration>
       </concept>
       <concept id="junit5:TestMethod" abstract="false">
         <description>Finds all test methods (i.e. annotated with "@org.junit.jupiter.api.Test") and
@@ -150,93 +150,93 @@ labels them with "Test" and "Junit5".</description>
             <column>Test</column>
           </columns>
           <rows count="9">
-            <row key="69d9a6e92a9848fa46330278bf759172d2ad0868f54c213b98cd45248370a997">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="79" endLine="89">
-                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void view()</value>
-              </column>
-              <status level="2">success</status>
-            </row>
-            <row key="7585cdd12fc15fb89aa37d552370ffd25bad8569fe651c1a287b6f9fb6961ac5">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="324" endLine="334">
-                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void sequences()</value>
-              </column>
-              <status level="2">success</status>
-            </row>
-            <row key="e7426b129e8aecdb76d03a89d46071cc371ebbbc992ad23671ee016abdf654a7">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="338" endLine="343">
-                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void scanUrl()</value>
-              </column>
-              <status level="2">success</status>
-            </row>
             <row key="c6d8331881c00f1e52fd0dccf0e9bf58b016b959ad131cbe55d701022858d658">
               <column name="Test">
                 <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="96" endLine="111">
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="97" endLine="112">
                   <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
                 <value>void trigger()</value>
               </column>
               <status level="2">success</status>
             </row>
-            <row key="3e9e049cb824e82d065ee36b0192a5263938a880101b536a6239b216a0d63587">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="162" endLine="167">
-                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void minimum()</value>
-              </column>
-              <status level="2">success</status>
-            </row>
-            <row key="dbd5ae90777ff1bac1c93a132c0427e236abf1f0286f9031dd01f412875901fd">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="118" endLine="155">
-                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void routines()</value>
-              </column>
-              <status level="2">success</status>
-            </row>
-            <row key="c7f9bfbfb478ce19856955986e9479ff91f47ba16c8f7c04285872e40a12e981">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="174" endLine="178">
-                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void noTables()</value>
-              </column>
-              <status level="2">success</status>
-            </row>
             <row key="e6c7a833ed8ba50fad2bb202e2a821b3a2514b09ddacc13987e36727332d17c4">
               <column name="Test">
                 <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="284" endLine="319">
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="290" endLine="325">
                   <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
                 <value>void foreignKey()</value>
               </column>
               <status level="2">success</status>
             </row>
+            <row key="3e9e049cb824e82d065ee36b0192a5263938a880101b536a6239b216a0d63587">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="163" endLine="168">
+                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void minimum()</value>
+              </column>
+              <status level="2">success</status>
+            </row>
+            <row key="69d9a6e92a9848fa46330278bf759172d2ad0868f54c213b98cd45248370a997">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="80" endLine="90">
+                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void view()</value>
+              </column>
+              <status level="2">success</status>
+            </row>
             <row key="7efe820cb7f1bfd3b8f537e5dd6d5877c6e503300f4db89abd982dea25582f42">
               <column name="Test">
                 <element language="Java">Method</element>
-                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="182" endLine="265">
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="183" endLine="271">
                   <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
                 <value>void tablesAndColumns()</value>
+              </column>
+              <status level="2">success</status>
+            </row>
+            <row key="e7426b129e8aecdb76d03a89d46071cc371ebbbc992ad23671ee016abdf654a7">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="344" endLine="349">
+                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void scanUrl()</value>
+              </column>
+              <status level="2">success</status>
+            </row>
+            <row key="7585cdd12fc15fb89aa37d552370ffd25bad8569fe651c1a287b6f9fb6961ac5">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="330" endLine="340">
+                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void sequences()</value>
+              </column>
+              <status level="2">success</status>
+            </row>
+            <row key="c7f9bfbfb478ce19856955986e9479ff91f47ba16c8f7c04285872e40a12e981">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="175" endLine="179">
+                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void noTables()</value>
+              </column>
+              <status level="2">success</status>
+            </row>
+            <row key="dbd5ae90777ff1bac1c93a132c0427e236abf1f0286f9031dd01f412875901fd">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source path="src/test/java/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" fileName="/org/jqassistant/plugin/rdbms/scanner/SchemaScannerPluginIT.java" startLine="119" endLine="156">
+                  <parent path="target/test-classes" fileName="/target/test-classes" group="org.jqassistant.plugin" name="jqassistant-rdbms-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void routines()</value>
               </column>
               <status level="2">success</status>
             </row>
@@ -249,7 +249,7 @@ labels them with "Test" and "Junit5".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>90</duration>
+        <duration>53</duration>
       </concept>
       <concept id="junit5:RepeatedTestMethod" abstract="false">
         <description>Finds all test methods (i.e. annotated with "@org.junit.jupiter.api.RepeatedTest") and
@@ -261,7 +261,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>55</duration>
+        <duration>42</duration>
       </concept>
       <concept id="junit5:ParameterizedTestMethod" abstract="false">
         <description>Finds all test methods (i.e. annotated with "@org.junit.jupiter.api.ParameterizedTest") and
@@ -273,7 +273,7 @@ labels them with "Test", "Parameterized", and "Junit5".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>55</duration>
+        <duration>33</duration>
       </concept>
       <concept id="junit5:TestTemplateMethod" abstract="false">
         <description>Labels all methods annotated by "@org.junit.jupiter.api.TestTemplate"
@@ -285,7 +285,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>90</duration>
+        <duration>58</duration>
       </concept>
       <concept id="java:TestMethod" abstract="false">
         <description>Java methods labeled with `Test` are considered to represent test methods (e.g. for unit or integration tests).</description>
@@ -323,7 +323,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>147</duration>
+        <duration>94</duration>
         <providing-concept id="junit3:TestMethod">
           <status level="2">success</status>
         </providing-concept>
@@ -354,7 +354,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>66</duration>
+        <duration>44</duration>
       </concept>
       <concept id="junit5:TestClass" abstract="false">
         <description>Labels all classes containing test methods with "Test" and "Junit5".</description>
@@ -386,7 +386,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>142</duration>
+        <duration>97</duration>
         <required-concept id="junit5:ParameterizedTestMethod">
           <status level="2">success</status>
         </required-concept>
@@ -415,7 +415,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>70</duration>
+        <duration>69</duration>
         <required-concept id="junit5:TestClass">
           <status level="2">success</status>
         </required-concept>
@@ -429,14 +429,14 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>29</duration>
+        <duration>19</duration>
         <required-concept id="jqassistant-plugin-test:IT">
           <status level="2">success</status>
         </required-concept>
       </constraint>
-      <duration>1079</duration>
+      <duration>788</duration>
     </group>
-    <group id="jqassistant-plugin-plugin:Default" date="2026-12-11T16:58:56">
+    <group id="jqassistant-plugin-plugin:Default" date="2026-12-11T17:19:48">
       <concept id="neo4j:Procedure" abstract="false">
         <description>Labels all types annotated with "@org.neo4j.procedure.Procedure" with `Neo4j` and `Procedure`.</description>
         <verificationResult>
@@ -446,7 +446,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>48</duration>
+        <duration>33</duration>
       </concept>
       <concept id="jqassistant-plugin-plugin:PluginDescriptor" abstract="false">
         <description>Labels jQAssistant plugin descriptor files with `jQAssistant` and `PluginDescriptor`.</description>
@@ -480,7 +480,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>58</duration>
+        <duration>36</duration>
       </concept>
       <concept id="jqassistant-plugin-plugin:PluginRegistersProcedure" abstract="false">
         <description>Creates a `REGISTERS` relation between all procedure class elements of the jQAssistant plugin
@@ -492,7 +492,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>153</duration>
+        <duration>95</duration>
         <required-concept id="jqassistant-plugin-plugin:PluginDescriptor">
           <status level="2">success</status>
         </required-concept>
@@ -506,7 +506,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>46</duration>
+        <duration>45</duration>
         <required-concept id="neo4j:Procedure">
           <status level="2">success</status>
         </required-concept>
@@ -524,7 +524,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>44</duration>
+        <duration>39</duration>
       </concept>
       <concept id="jqassistant-plugin-plugin:PluginRegistersUserFunction" abstract="false">
         <description>Creates a `REGISTERS` relation between all function class elements of the jQAssistant plugin
@@ -536,7 +536,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>147</duration>
+        <duration>81</duration>
         <required-concept id="jqassistant-plugin-plugin:PluginDescriptor">
           <status level="2">success</status>
         </required-concept>
@@ -550,7 +550,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>60</duration>
+        <duration>27</duration>
         <required-concept id="neo4j:UserFunction">
           <status level="2">success</status>
         </required-concept>
@@ -567,14 +567,14 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="3">minor</severity>
-        <duration>148</duration>
+        <duration>72</duration>
         <required-concept id="jqassistant-plugin-plugin:PluginDescriptor">
           <status level="2">success</status>
         </required-concept>
       </constraint>
-      <duration>758</duration>
+      <duration>463</duration>
     </group>
-    <group id="jqassistant-plugin-package:Default" date="2026-12-11T16:58:57">
+    <group id="jqassistant-plugin-package:Default" date="2026-12-11T17:19:48">
       <concept id="java:GeneratedLombokType" abstract="false">
         <description>Labels types generated by Lombok as 'Generated' (requires 'lombok.addLombokGeneratedAnnotation=true' in 'lombok.config').</description>
         <result>
@@ -597,7 +597,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>56</duration>
+        <duration>33</duration>
       </concept>
       <concept id="java:GeneratedType" abstract="false">
         <description>Reports the count of types labeled with `Generated`, grouped by containing artifact.</description>
@@ -608,7 +608,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="4">info</severity>
-        <duration>1</duration>
+        <duration>0</duration>
         <providing-concept id="java:GeneratedLombokType">
           <status level="2">success</status>
         </providing-concept>
@@ -622,13 +622,13 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status level="2">success</status>
         <severity level="2">major</severity>
-        <duration>123</duration>
+        <duration>71</duration>
         <required-concept id="java:GeneratedType">
           <status level="2">success</status>
         </required-concept>
       </constraint>
-      <duration>202</duration>
+      <duration>118</duration>
     </group>
-    <duration>204</duration>
+    <duration>119</duration>
   </group>
 </jqassistant-report>
