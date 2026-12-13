@@ -33,6 +33,14 @@ jqassistant:
 
 == Changelog
 
+=== 2.1.0
+
+* Migrated to SchemaCrawler 14.
+* The database specific plugin of SchemaCrawler is now selected automatically from the connection.
+The property `bundled_driver` is no longer required for this, it only enables additional database specific options (retrieval of sequences for `oracle` and `hsqldb`).
+* The property `retrieve_schema_crawler_info` is not supported anymore and will be ignored.
+* Tables reported with type `BASE TABLE` (e.g. by H2 2.x) are now scanned.
+
 === 2.0.0
 
 * Moved Plugin from com.buschmais.jqassistant.plugin (core-Distribution) to org.jqassistant.plugin
