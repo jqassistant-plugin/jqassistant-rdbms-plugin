@@ -12,7 +12,7 @@ For more information on jQAssistant see https://jqassistant.org[^].
 
 == Available Scanners
 
-- link:src/main/asciidoc/scanner.adoc#metadata-of-a-relational-database-schema[persistence.xml]
+- link:src/main/asciidoc/scanner.adoc#metadata-of-a-relational-database-schema[Schema Scanner]
 
 == Using the jqassistant-rdbms-plugin
 
