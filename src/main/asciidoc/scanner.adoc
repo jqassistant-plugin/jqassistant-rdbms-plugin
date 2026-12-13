@@ -29,9 +29,11 @@ url=jdbc:hsqldb:file:target/myDatabase
 user=SA
 password=
 
-## Optional properties which are passed to Schema Crawler (http://schemacrawler.sourceforge.net/), they affect the level of queried information.
+## Optional properties which are passed to Schema Crawler (https://www.schemacrawler.com/), they affect the level of queried information.
 
-## The name of the database specific driver provided by schema crawler, supported values are "sybaseiq", "sqlserver", "sqlite", "postgresql", "oracle", "mysql", "hsqldb", "derby", "db2"
+## The database specific plugin of Schema Crawler is selected automatically from the connection.
+## The name of the bundled driver enables additional database specific options (e.g. retrieval of sequences for "oracle" and "hsqldb"),
+## supported values are "sybaseiq", "sqlserver", "sqlite", "postgresql", "oracle", "mysql", "hsqldb", "derby", "db2"
 # bundled_driver=mysql
 
 ## It may be necessary to use another info level for performance or compatibility reasons, e.g. if a database does not support retrieving metadata for stored
@@ -49,7 +51,6 @@ password=
 # retrieve_routines=true
 # retrieve_routine_columns=true
 # retrieve_routine_information=true
-# retrieve_schema_crawler_info=true
 # retrieve_sequence_information=true
 # retrieve_tables=true
 # retrieve_table_columns=true

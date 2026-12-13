@@ -1,69 +1,42 @@
 package org.jqassistant.plugin.rdbms.impl.scanner;
 
 import schemacrawler.schemacrawler.IncludeAll;
-import schemacrawler.schemacrawler.SchemaCrawlerOptions;
-import schemacrawler.tools.options.InfoLevel;
+import schemacrawler.schemacrawler.SchemaCrawlerOptionsBuilder;
 
+/**
+ * The bundled drivers (i.e. database plugins) provided by schema crawler.
+ * <p>
+ * Since SchemaCrawler 14 the database plugin is selected automatically from the connection, the bundled driver only contributes driver specific
+ * options.
+ */
 public enum BundledDriver {
 
-    Sybaseiq {
-        @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            return new schemacrawler.tools.sybaseiq.BundledDriverOptions().getSchemaCrawlerOptions(level);
-        }
-    },
-    Sqlserver {
-        @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            return new schemacrawler.tools.sqlserver.BundledDriverOptions().getSchemaCrawlerOptions(level);
-        }
-    },
-    Sqlite {
-        @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            return new schemacrawler.tools.sqlite.BundledDriverOptions().getSchemaCrawlerOptions(level);
-        }
-    },
-    Postgresql {
-        @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            return new schemacrawler.tools.postgresql.BundledDriverOptions().getSchemaCrawlerOptions(level);
-        }
-    },
+    Sybaseiq,
+    Sqlserver,
+    Sqlite,
+    Postgresql,
     Oracle {
         @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            SchemaCrawlerOptions options = new schemacrawler.tools.oracle.BundledDriverOptions().getSchemaCrawlerOptions(level);
-            options.setSequenceInclusionRule(new IncludeAll());
-            return options;
+        public void configure(SchemaCrawlerOptionsBuilder optionsBuilder) {
+            optionsBuilder.includeSequences(new IncludeAll());
         }
     },
-    Mysql {
-        @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            return new schemacrawler.tools.mysql.BundledDriverOptions().getSchemaCrawlerOptions(level);
-        }
-    },
+    Mysql,
     Hsqldb {
         @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            SchemaCrawlerOptions options = new schemacrawler.tools.hsqldb.BundledDriverOptions().getSchemaCrawlerOptions(level);
-            options.setSequenceInclusionRule(new IncludeAll());
-            return options;
+        public void configure(SchemaCrawlerOptionsBuilder optionsBuilder) {
+            optionsBuilder.includeSequences(new IncludeAll());
         }
     },
-    Derby {
-        @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            return new schemacrawler.tools.derby.BundledDriverOptions().getSchemaCrawlerOptions(level);
-        }
-    },
-    Db2 {
-        @Override
-        public SchemaCrawlerOptions getOptions(InfoLevel level) {
-            return new schemacrawler.tools.db2.BundledDriverOptions().getSchemaCrawlerOptions(level);
-        }
-    };
+    Derby,
+    Db2;
 
-    public abstract SchemaCrawlerOptions getOptions(InfoLevel level);
+    /**
+     * Apply the driver specific options.
+     *
+     * @param optionsBuilder
+     *            The {@link SchemaCrawlerOptionsBuilder}.
+     */
+    public void configure(SchemaCrawlerOptionsBuilder optionsBuilder) {
+    }
 }

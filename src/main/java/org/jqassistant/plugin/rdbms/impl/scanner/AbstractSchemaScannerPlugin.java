@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 import schemacrawler.schema.*;
 import schemacrawler.schemacrawler.SchemaCrawlerException;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
+import schemacrawler.schemacrawler.SchemaCrawlerOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaInfoLevel;
 import schemacrawler.tools.options.InfoLevel;
 import schemacrawler.utility.SchemaCrawlerUtility;
@@ -26,6 +27,11 @@ public abstract class AbstractSchemaScannerPlugin<I, D extends ConnectionDescrip
         extends AbstractScannerPlugin<I, D> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractSchemaScannerPlugin.class);
+
+    /**
+     * The table types to retrieve, "BASE TABLE" is reported by databases following the SQL standard (e.g. H2 2.x) instead of "TABLE".
+     */
+    private static final List<String> TABLE_TYPES = Arrays.asList("TABLE", "BASE TABLE", "VIEW");
 
     @Override
     public Class<? extends I> getType() {
@@ -73,7 +79,7 @@ public abstract class AbstractSchemaScannerPlugin<I, D extends ConnectionDescrip
             throws IOException {
         // Determine info level
         InfoLevel level = InfoLevel.valueOf(infoLevelName.toLowerCase());
-        SchemaInfoLevel schemaInfoLevel = level.getSchemaInfoLevel();
+        SchemaInfoLevel schemaInfoLevel = level.buildSchemaInfoLevel();
         // Set options
         for (InfoLevelOption option : InfoLevelOption.values()) {
             String value = properties.getProperty(option.getPropertyName());
@@ -82,35 +88,37 @@ public abstract class AbstractSchemaScannerPlugin<I, D extends ConnectionDescrip
                 option.set(schemaInfoLevel, Boolean.valueOf(value.toLowerCase()));
             }
         }
-        SchemaCrawlerOptions options;
+        SchemaCrawlerOptionsBuilder optionsBuilder = new SchemaCrawlerOptionsBuilder().withSchemaInfoLevel(schemaInfoLevel)
+                .tableTypes(TABLE_TYPES);
         if (bundledDriverName != null) {
-            options = getOptions(bundledDriverName, level);
-        } else {
-            options = new SchemaCrawlerOptions();
+            getBundledDriver(bundledDriverName).configure(optionsBuilder);
         }
-        options.setSchemaInfoLevel(schemaInfoLevel);
+        SchemaCrawlerOptions options = optionsBuilder.toOptions();
         LOGGER.debug("Scanning database schemas on '" + url + "' (user='" + user + "', info level='" + level.name() + "')");
-        Catalog catalog;
+        // SchemaCrawler discovers its database plugins using the context class loader, which might not be the plugin class loader
+        Thread currentThread = Thread.currentThread();
+        ClassLoader contextClassLoader = currentThread.getContextClassLoader();
+        currentThread.setContextClassLoader(AbstractSchemaScannerPlugin.class.getClassLoader());
         try (Connection connection = DriverManager.getConnection(url, user, password)) {
-            catalog = SchemaCrawlerUtility.getCatalog(connection, options);
+            return SchemaCrawlerUtility.getCatalog(connection, options);
         } catch (SQLException | SchemaCrawlerException e) {
             throw new IOException(String.format("Cannot scan schema (url='%s', user='%s'", url, user), e);
+        } finally {
+            currentThread.setContextClassLoader(contextClassLoader);
         }
-        return catalog;
     }
 
     /**
-     * Loads the bundled driver options
+     * Determines the bundled driver.
      *
      * @param bundledDriverName The driver name.
-     * @param level             The info level.
-     * @return The options or <code>null</code>.
-     * @throws java.io.IOException If loading fails.
+     * @return The bundled driver.
+     * @throws java.io.IOException If the bundled driver is not known.
      */
-    private SchemaCrawlerOptions getOptions(String bundledDriverName, InfoLevel level) throws IOException {
+    private BundledDriver getBundledDriver(String bundledDriverName) throws IOException {
         for (BundledDriver bundledDriver : BundledDriver.values()) {
-            if (bundledDriver.name().toLowerCase().equals(bundledDriverName.toLowerCase())) {
-                return bundledDriver.getOptions(level);
+            if (bundledDriver.name().equalsIgnoreCase(bundledDriverName)) {
+                return bundledDriver;
             }
         }
         throw new IOException("Unknown bundled driver name '" + bundledDriverName + "', supported values are " + Arrays.asList(BundledDriver.values()));
@@ -181,7 +189,7 @@ public abstract class AbstractSchemaScannerPlugin<I, D extends ConnectionDescrip
                 tableDescriptor.setPrimaryKey(primaryKeyDescriptor);
             }
             // Indices
-            for (Index index : table.getIndices()) {
+            for (Index index : table.getIndexes()) {
                 IndexDescriptor indexDescriptor = storeIndex(index, tableDescriptor, localColumns, IndexDescriptor.class, IndexOnColumnDescriptor.class, store);
                 tableDescriptor.getIndices().add(indexDescriptor);
             }

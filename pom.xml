@@ -52,7 +52,7 @@
 
 
 	<properties>
-		<us.fatehi.schemacrawler.version>11.02.01</us.fatehi.schemacrawler.version>
+		<us.fatehi.schemacrawler.version>14.03.03</us.fatehi.schemacrawler.version>
 	</properties>
 
     <build>
@@ -80,6 +80,10 @@
                             <include>us.fatehi:schemacrawler*</include>
                         </includes>
                     </artifactSet>
+                    <transformers>
+                        <!-- merge the DatabaseConnector service files of the SchemaCrawler database plugins -->
+                        <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                    </transformers>
                 </configuration>
             </plugin>
         </plugins>
