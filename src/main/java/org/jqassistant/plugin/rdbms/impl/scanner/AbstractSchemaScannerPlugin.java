@@ -28,6 +28,11 @@ public abstract class AbstractSchemaScannerPlugin<I, D extends ConnectionDescrip
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractSchemaScannerPlugin.class);
 
+    /**
+     * The table types to retrieve, "BASE TABLE" is reported by databases following the SQL standard (e.g. H2 2.x) instead of "TABLE".
+     */
+    private static final List<String> TABLE_TYPES = Arrays.asList("TABLE", "BASE TABLE", "VIEW");
+
     @Override
     public Class<? extends I> getType() {
         return getTypeParameter(AbstractSchemaScannerPlugin.class, 0);
@@ -83,7 +88,8 @@ public abstract class AbstractSchemaScannerPlugin<I, D extends ConnectionDescrip
                 option.set(schemaInfoLevel, Boolean.valueOf(value.toLowerCase()));
             }
         }
-        SchemaCrawlerOptionsBuilder optionsBuilder = new SchemaCrawlerOptionsBuilder().withSchemaInfoLevel(schemaInfoLevel);
+        SchemaCrawlerOptionsBuilder optionsBuilder = new SchemaCrawlerOptionsBuilder().withSchemaInfoLevel(schemaInfoLevel)
+                .tableTypes(TABLE_TYPES);
         if (bundledDriverName != null) {
             getBundledDriver(bundledDriverName).configure(optionsBuilder);
         }
