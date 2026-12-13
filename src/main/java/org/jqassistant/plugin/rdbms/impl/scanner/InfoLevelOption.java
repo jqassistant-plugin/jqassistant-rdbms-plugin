@@ -1,5 +1,7 @@
 package org.jqassistant.plugin.rdbms.impl.scanner;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import schemacrawler.schemacrawler.SchemaInfoLevel;
 
 import static com.google.common.base.CaseFormat.LOWER_UNDERSCORE;
@@ -43,7 +45,7 @@ public enum InfoLevelOption {
     RetrieveIndices {
         @Override
         public void set(SchemaInfoLevel level, boolean value) {
-            level.setRetrieveIndices(value);
+            level.setRetrieveIndexes(value);
         }
     },
     RetrieveIndexInformation {
@@ -73,7 +75,7 @@ public enum InfoLevelOption {
     RetrieveSchemaCrawlerInfo {
         @Override
         public void set(SchemaInfoLevel level, boolean value) {
-            level.setRetrieveSchemaCrawlerInfo(value);
+            LOGGER.warn("Option {} is not supported by SchemaCrawler anymore and will be ignored.", name());
         }
     },
     RetrieveSequenceInformation {
@@ -107,6 +109,8 @@ public enum InfoLevelOption {
         }
     };
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(InfoLevelOption.class);
+
     /**
      * Return the name of the property as it is expected in the configuration.
      *
@@ -120,9 +124,9 @@ public enum InfoLevelOption {
      * Set an option.
      *
      * @param level
-     *            The schema info level attribute.
+     *     The schema info level attribute.
      * @param value
-     *            The value.
+     *     The value.
      */
     public abstract void set(SchemaInfoLevel level, boolean value);
 
